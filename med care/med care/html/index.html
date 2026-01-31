@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Smart Medicine Reminder - Never miss a dose. Track your medications, get refill alerts, and keep caregivers updated.">
+    <title>💊 MedCare - Smart Medicine Reminder</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Floating Background Icons -->
+    <div class="floating-bg">
+        <span class="floating-icon">➕</span>
+        <span class="floating-icon">💊</span>
+        <span class="floating-icon">🫀</span>
+        <span class="floating-icon">💉</span>
+        <span class="floating-icon">🩺</span>
+        <span class="floating-icon">❤️</span>
+    </div>
+    <div class="gradient-wave"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">💊</span>
+                <span class="logo-text">MedCare</span>
+            </div>
+            <nav class="nav">
+                <a href="#reminders" class="nav-link">⏰ Reminders</a>
+                <a href="#medicines" class="nav-link">💊 My Medicines</a>
+                <a href="#caregiver" class="nav-link">👨‍⚕️ Caregiver</a>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Health Matters <span class="highlight">Every Day</span> ❤️</h1>
+                <p class="hero-subtitle">Smart reminders for your medicines. Never miss a dose again.</p>
+                <div class="quote-card">
+                    <p class="quote">"Right medicine, right time, right health."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Prescription Section -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="upload-card">
+                <div class="upload-icon">📄</div>
+                <h2><span class="keyword keyword-blue">Upload Prescription</span></h2>
+                <p>Upload your prescription and we'll create your medicine schedule automatically</p>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="prescriptionInput" accept="image/*,.pdf" hidden>
+                    <label for="prescriptionInput" class="upload-btn">
+                        <span class="btn-icon">📤</span>
+                        Choose File
+                    </label>
+                    <p class="upload-hint">or drag and drop here</p>
+                </div>
+                <div id="uploadPreview" class="upload-preview hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminder Schedule Section -->
+    <section class="reminders-section" id="reminders">
+        <div class="container">
+            <h2 class="section-title">⏰ Today's Schedule</h2>
+            <div class="reminder-grid">
+                <div class="reminder-card morning">
+                    <div class="reminder-icon">🌅</div>
+                    <h3>Morning</h3>
+                    <p class="reminder-time">8:00 AM</p>
+                    <div class="reminder-medicines" id="morningMeds"></div>
+                </div>
+                <div class="reminder-card afternoon">
+                    <div class="reminder-icon">☀️</div>
+                    <h3>Afternoon</h3>
+                    <p class="reminder-time">1:00 PM</p>
+                    <div class="reminder-medicines" id="afternoonMeds"></div>
+                </div>
+                <div class="reminder-card night">
+                    <div class="reminder-icon">🌙</div>
+                    <h3>Night</h3>
+                    <p class="reminder-time">8:00 PM</p>
+                    <div class="reminder-medicines" id="nightMeds"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medicine Cards Section -->
+    <section class="medicines-section" id="medicines">
+        <div class="container">
+            <h2 class="section-title">💊 My Medicines</h2>
+            <div class="add-medicine-btn-wrapper">
+                <button class="add-medicine-btn" id="addMedicineBtn">
+                    <span>+ Add Medicine</span>
+                </button>
+            </div>
+            <div class="medicine-grid" id="medicineGrid">
+                <!-- Medicine cards will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Caregiver Updates Section -->
+    <section class="caregiver-section" id="caregiver">
+        <div class="container">
+            <h2 class="section-title">👨‍⚕️ <span class="keyword keyword-green">Caregiver Updates</span> ❤️</h2>
+            <div class="caregiver-card">
+                <div class="caregiver-header">
+                    <div class="caregiver-icon">👨‍👩‍👧</div>
+                    <div class="caregiver-info">
+                        <h3>Family & Caregiver Monitoring</h3>
+                        <p>Keep your loved ones informed about your medication adherence</p>
+                    </div>
+                </div>
+                <div class="adherence-stats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="adherenceRate">95%</span>
+                        <span class="stat-label">Adherence Rate</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="dosesToday">3/4</span>
+                        <span class="stat-label">Doses Today</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="streak">7 days</span>
+                        <span class="stat-label">Current Streak</span>
+                    </div>
+                </div>
+                <div class="caregiver-actions">
+                    <button class="caregiver-btn" id="shareReportBtn">📊 Share Report</button>
+                    <button class="caregiver-btn" id="addCaregiverBtn">➕ Add Caregiver</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refill Alerts Section -->
+    <section class="alerts-section" id="alerts">
+        <div class="container">
+            <h2 class="section-title">🔔 <span class="keyword keyword-orange">Refill Alerts</span></h2>
+            <div class="alerts-container" id="alertsContainer">
+                <!-- Refill alerts will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Medicine Modal -->
+    <div class="modal" id="addMedicineModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2>💊 Add New Medicine</h2>
+            <form id="addMedicineForm">
+                <div class="form-group">
+                    <label for="medicineName">Medicine Name</label>
+                    <input type="text" id="medicineName" placeholder="Enter medicine name" required>
+                </div>
+                <div class="form-group">
+                    <label for="dosage">Dosage</label>
+                    <input type="text" id="dosage" placeholder="e.g., 500mg" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalDoses">Total Doses</label>
+                    <input type="number" id="totalDoses" placeholder="Number of doses" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Schedule</label>
+                    <div class="schedule-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="schedule" value="morning"> 🌅 Morning
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="schedule" value="afternoon"> ☀️ Afternoon
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="schedule" value="night"> 🌙 Night
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Add Medicine</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal" id="supportModal">
+        <div class="modal-content support-modal-content">
+            <button class="modal-close" id="closeSupportModal">&times;</button>
+            <div class="support-header">
+                <span class="support-icon">❓</span>
+                <h2>Help & Support</h2>
+            </div>
+            <div class="support-body">
+                <div class="faq-section">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <h4>📄 How do I upload a prescription?</h4>
+                        <p>Click the "Upload Prescription" button and select an image or PDF of your prescription. We'll
+                            help you add medicines from it.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>💊 How do I mark a dose as taken?</h4>
+                        <p>Simply click the green "Take Dose" button on any medicine card. The remaining count will
+                            update automatically.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>🔔 When will I get refill alerts?</h4>
+                        <p>You'll receive alerts 2-3 days before your medicine runs out, giving you time to refill.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>👨‍⚕️ How do caregivers get updates?</h4>
+                        <p>Add a caregiver's email in the Caregiver section. They'll receive daily reports about your
+                            medication adherence.</p>
+                    </div>
+                </div>
+                <div class="contact-section">
+                    <h3>Need More Help?</h3>
+                    <p>Contact us at: <strong>support@medcare.com</strong></p>
+                    <p>Phone: <strong>1-800-MED-CARE</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Support Button -->
+    <button class="floating-support-btn" id="supportBtn">
+        <span class="support-btn-icon">❓</span>
+        <span class="support-btn-text">Help</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-quote">"Taking care of your health today gives you a better tomorrow."</p>
+            <p class="footer-copyright">© 2026 MedCare. Your health, our priority. ❤️</p>
+            <p class="footer-credit">Made with 💙 by <strong>Vibe Coders</strong></p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+
+</html>
